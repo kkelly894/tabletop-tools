@@ -76,8 +76,14 @@ console.log(doesStrikeCrit(50, 40));
  * @returns {number} total hit points after healing
  */
 function heal(maxHp, currentHp, healAmount) {
-  // TODO
+  if (currentHp + healAmount > maxHp) {
+    return maxHp;
+  } else {
+    return currentHp + healAmount;
+  }
 }
+
+console.log(heal(165, 58, 31));
 
 /**
  * When a character uses a skill they have proficiency in,
@@ -96,7 +102,9 @@ function heal(maxHp, currentHp, healAmount) {
  * @returns {number} the character's proficiency bonus
  */
 function getProficiencyBonus(level, rank) {
-  // TODO
+  if (rank === untrained) {
+    return 0;
+  } else if (rank === expert)
 }
 
 /**

@@ -128,8 +128,16 @@ console.log(getProficiencyBonus(7, "master"));
  * @returns {number} the cover bonus to AC
  */
 function getCoverBonus(behindObstacle, takingCover) {
-  // TODO
+  if (behindObstacle && takingCover) {
+    return 4;
+  } else if (behindObstacle) {
+    return 2;
+  } else {
+    return 0;
+  }
 }
+
+console.log(getCoverBonus(true, true));
 
 /**
  * A creature's current hit points (HP) is reduced by taking damage.

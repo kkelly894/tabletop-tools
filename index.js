@@ -56,7 +56,16 @@ console.log(doesStrikeHit(27, 73));
  * @param {number} ac - the armor class to beat
  * @returns {boolean} whether the strike is a critical hit
  */
-function doesStrikeCrit(attack, ac) {}
+function doesStrikeCrit(attack, ac) {
+  if (attack >= ac + 10) {
+    return true;
+  } else {
+    return false;
+  }
+}
+
+console.log(doesStrikeCrit(49, 40));
+console.log(doesStrikeCrit(50, 40));
 
 /**
  * A creature can restore hit points (HP) by healing,

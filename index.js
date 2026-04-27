@@ -138,6 +138,9 @@ function getCoverBonus(behindObstacle, takingCover) {
 }
 
 console.log(getCoverBonus(true, true));
+console.log(getCoverBonus(false, false));
+console.log(getCoverBonus(false, true));
+console.log(getCoverBonus(true, false));
 
 /**
  * A creature's current hit points (HP) is reduced by taking damage.
@@ -152,8 +155,16 @@ console.log(getCoverBonus(true, true));
  * @returns {number} the creature's remaining HP after taking damage
  */
 function getRemainingHp(maxHp, currentHp, damage) {
-  // TODO
+  if (damage >= maxHp * 2) {
+    return -1;
+  } else if (currentHp - damage <= 0) {
+    return 0;
+  } else {
+    return currentHp - damage;
+  }
 }
+
+console.log(getRemainingHp(165, 74, 32));
 
 /**
  * All creatures can see in bright light.
@@ -163,9 +174,7 @@ function getRemainingHp(maxHp, currentHp, damage) {
  * @param {string} vision - vision type: "average", "low-light", or "dark"
  * @returns {boolean} whether the creature can see
  */
-function canSee(light, vision) {
-  // TODO
-}
+function canSee(light, vision) {}
 
 /**
  * A strike deals damage if it hits, unless the strike is a critical hit,

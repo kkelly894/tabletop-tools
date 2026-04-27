@@ -13,7 +13,7 @@ function canCastSpell(isSpellPrepared, hasScroll) {
   }
 }
 
-console.log(canCastSpell(true, false));
+console.log("canCastSpell", canCastSpell(true, false));
 
 /**
  * A creature is hidden from an observer if it is actively hiding
@@ -30,7 +30,7 @@ function isHidden(hiding, aware) {
   }
 }
 
-console.log(isHidden(true, false));
+console.log("isHidden", isHidden(true, false));
 
 /**
  * A strike hits if the attack value is greater than or equal
@@ -47,7 +47,7 @@ function doesStrikeHit(attack, ac) {
   }
 }
 
-console.log(doesStrikeHit(27, 73));
+console.log("doesStrikeHit", doesStrikeHit(27, 73));
 
 /**
  * A strike is a critical hit if the attack value is at least
@@ -64,8 +64,8 @@ function doesStrikeCrit(attack, ac) {
   }
 }
 
-console.log(doesStrikeCrit(49, 40));
-console.log(doesStrikeCrit(50, 40));
+console.log("doesStrikeCrit", doesStrikeCrit(49, 40));
+console.log("doesStrikeCrit", doesStrikeCrit(50, 40));
 
 /**
  * A creature can restore hit points (HP) by healing,
@@ -83,7 +83,7 @@ function heal(maxHp, currentHp, healAmount) {
   }
 }
 
-console.log(heal(165, 58, 31));
+console.log("heal", heal(165, 58, 31));
 
 /**
  * When a character uses a skill they have proficiency in,
@@ -115,7 +115,7 @@ function getProficiencyBonus(level, rank) {
   }
 }
 
-console.log(getProficiencyBonus(7, "master"));
+console.log("getProfBonus", getProficiencyBonus(7, "master"));
 
 /**
  * A creature can get a bonus to its armor class (AC) by taking cover.
@@ -137,10 +137,10 @@ function getCoverBonus(behindObstacle, takingCover) {
   }
 }
 
-console.log(getCoverBonus(true, true));
-console.log(getCoverBonus(false, false));
-console.log(getCoverBonus(false, true));
-console.log(getCoverBonus(true, false));
+console.log("getCoverBonus", getCoverBonus(true, true));
+console.log("getCoverBonus", getCoverBonus(false, false));
+console.log("getCoverBonus", getCoverBonus(false, true));
+console.log("getCoverBonus", getCoverBonus(true, false));
 
 /**
  * A creature's current hit points (HP) is reduced by taking damage.
@@ -164,7 +164,7 @@ function getRemainingHp(maxHp, currentHp, damage) {
   }
 }
 
-console.log(getRemainingHp(165, 74, 32));
+console.log("getRemainingHp", getRemainingHp(165, 74, 32));
 
 /**
  * All creatures can see in bright light.
@@ -174,7 +174,22 @@ console.log(getRemainingHp(165, 74, 32));
  * @param {string} vision - vision type: "average", "low-light", or "dark"
  * @returns {boolean} whether the creature can see
  */
-function canSee(light, vision) {}
+function canSee(light, vision) {
+  if (vision === "dark") {
+    return true;
+  } else if (light === "dark" && vision === "low-light") {
+    return false;
+  } else if (vision === "low-light") {
+    return true;
+  } else if (light === "bright") {
+    return true;
+  } else {
+    return false;
+  }
+}
+
+console.log("canSee", canSee("bright", "average"));
+console.log("canSee", canSee("dim", "average"));
 
 /**
  * A strike deals damage if it hits, unless the strike is a critical hit,
@@ -196,6 +211,6 @@ function getStrikeDamage(attack, ac, damage) {
   }
 }
 
-console.log(getStrikeDamage(80, 150, 130));
-console.log(getStrikeDamage(135, 130, 80));
-console.log(getStrikeDamage(300, 150, 130));
+console.log("getStrikeDmg", getStrikeDamage(80, 150, 130));
+console.log("getStrikeDmg", getStrikeDamage(135, 130, 80));
+console.log("getStrikeDmg", getStrikeDamage(300, 150, 130));

@@ -187,5 +187,15 @@ function canSee(light, vision) {}
  * @returns {number} damage dealt by the strike
  */
 function getStrikeDamage(attack, ac, damage) {
-  // TODO
+  if (!doesStrikeHit(attack, ac)) {
+    return 0;
+  } else if (doesStrikeCrit(attack, ac)) {
+    return damage * 2;
+  } else {
+    return damage;
+  }
 }
+
+console.log(getStrikeDamage(80, 150, 130));
+console.log(getStrikeDamage(135, 130, 80));
+console.log(getStrikeDamage(300, 150, 130));

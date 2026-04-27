@@ -23,7 +23,7 @@ console.log(canCastSpell(true, false));
  * @returns {boolean} whether the creature is hidden from the observer
  */
 function isHidden(hiding, aware) {
-  if (hiding === true || aware === false) {
+  if (hiding || !aware) {
     return true;
   } else {
     return false;

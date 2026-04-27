@@ -30,7 +30,7 @@ function isHidden(hiding, aware) {
   }
 }
 
-console.log;
+console.log(isHidden(true, false));
 
 /**
  * A strike hits if the attack value is greater than or equal
@@ -39,9 +39,7 @@ console.log;
  * @param {number} ac - the armor class to beat
  * @returns {boolean} whether the strike hits
  */
-function doesStrikeHit(attack, ac) {
-  // TODO
-}
+function doesStrikeHit(attack, ac) {}
 
 /**
  * A strike is a critical hit if the attack value is at least
